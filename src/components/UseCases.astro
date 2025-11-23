@@ -1,0 +1,54 @@
+---
+const cases = [
+    {
+        title: "交通事故慰謝料",
+        description: "事故の状況や通院期間をヒアリングし、慰謝料の目安を即座に算出。弁護士への相談誘導をスムーズにします。",
+        tag: "法律事務所",
+        color: "bg-blue-100 text-blue-800"
+    },
+    {
+        title: "不動産査定",
+        description: "物件のエリア、築年数、間取りなどを選択式で回答。概算査定額を提示し、訪問査定のアポイント獲得につなげます。",
+        tag: "不動産会社",
+        color: "bg-orange-100 text-orange-800"
+    },
+    {
+        title: "買取査定",
+        description: "ブランド品や家電などの写真を送信してもらい、状態をヒアリング。LINE上で仮査定を行い、郵送買取を促進します。",
+        tag: "リサイクルショップ",
+        color: "bg-purple-100 text-purple-800"
+    }
+];
+---
+<section id="use-cases" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-base text-green-500 font-semibold tracking-wide uppercase">Use Cases</h2>
+            <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                様々な業界で導入されています
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {cases.map((item) => (
+                <div class="relative rounded-2xl border border-gray-200 bg-white p-8 shadow-sm hover:shadow-lg transition-all">
+                    <div class={`inline-flex items-center rounded-full px-3 py-0.5 text-sm font-medium ${item.color} mb-4`}>
+                        {item.tag}
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                    <p class="text-gray-500 leading-relaxed">
+                        {item.description}
+                    </p>
+                    <div class="mt-6">
+                        <a href="#" class="text-green-600 font-semibold hover:text-green-700 inline-flex items-center">
+                            詳しく見る
+                            <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

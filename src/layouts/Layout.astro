@@ -1,0 +1,38 @@
+---
+interface Props {
+	title: string;
+    description?: string;
+}
+
+import '../styles/global.css';
+
+const { title, description = "LINEで自動化。成約率を最大化するシミュレーションBot作成ツール" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+		<title>{title}</title>
+	</head>
+	<body class="font-sans text-gray-900 antialiased bg-white">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+        --font-sans: 'Inter', 'Noto Sans JP', sans-serif;
+	}
+    html {
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+    }
+</style>

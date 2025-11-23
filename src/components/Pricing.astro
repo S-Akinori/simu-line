@@ -1,0 +1,91 @@
+---
+const plans = [
+    {
+        name: "スタンダードプラン",
+        description: "ユーザーが自力でボットを作成するプラン。サポートが安く利用可能。",
+        price: "お問い合わせ",
+        features: [
+            "全ての基本機能",
+            "メールサポート",
+            "マニュアル完備",
+            "自社運用が可能"
+        ],
+        cta: "詳しく見る",
+        highlight: false
+    },
+    {
+        name: "カスタムプラン",
+        description: "サポートに加え、複雑な計算システムなどを私たちが制作するプラン。",
+        price: "お問い合わせ",
+        features: [
+            "スタンダードプランの全機能",
+            "専任担当者によるサポート",
+            "複雑な計算ロジックの実装",
+            "運用代行オプション",
+            "優先対応"
+        ],
+        cta: "相談する",
+        highlight: true
+    }
+];
+---
+
+<section id="pricing" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-base text-green-500 font-semibold tracking-wide uppercase">Pricing</h2>
+            <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                選べる2つのプラン
+            </p>
+            <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                お客様のニーズに合わせて最適なプランをお選びいただけます。
+            </p>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:max-w-4xl lg:mx-auto">
+            {plans.map((plan) => (
+                <div class={`rounded-lg shadow-lg overflow-hidden ${plan.highlight ? 'border-2 border-green-500 relative' : 'border border-gray-200'}`}>
+                    {plan.highlight && (
+                        <div class="absolute top-0 right-0 bg-green-500 text-white text-xs font-bold px-3 py-1 uppercase tracking-wide rounded-bl-lg">
+                            Popular
+                        </div>
+                    )}
+                    <div class="px-6 py-8 bg-white sm:p-10 sm:pb-6">
+                        <div>
+                            <h3 class="inline-flex px-4 py-1 rounded-full text-sm font-semibold tracking-wide uppercase bg-green-100 text-green-600" id="tier-standard">
+                                {plan.name}
+                            </h3>
+                        </div>
+                        <div class="mt-4 flex items-baseline text-6xl font-extrabold text-gray-900">
+                            {plan.price}
+                        </div>
+                        <p class="mt-5 text-lg text-gray-500">
+                            {plan.description}
+                        </p>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between px-6 pt-6 pb-8 bg-gray-50 space-y-6 sm:p-10 sm:pt-6">
+                        <ul class="space-y-4">
+                            {plan.features.map((feature) => (
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <svg class="h-6 w-6 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="ml-3 text-base text-gray-700">
+                                        {feature}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                        <div class="rounded-md shadow">
+                            <a href="#contact" class={`flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white ${plan.highlight ? 'bg-green-600 hover:bg-green-700' : 'bg-gray-800 hover:bg-gray-900'} transition-colors duration-150`}>
+                                {plan.cta}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
